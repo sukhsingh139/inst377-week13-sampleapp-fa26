@@ -1,0 +1,29 @@
+{
+  "name": "inst377-week13-sampleapp-fa26",
+  "version": "1.0.0",
+  "description": "Week 13 Sample App for Vercel Deployment",
+  "homepage": "https://github.com/sukhsingh139/inst377-week13-sampleapp-fa26#readme",
+  "bugs": {
+    "url": "https://github.com/sukhsingh139/inst377-week13-sampleapp-fa26/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sukhsingh139/inst377-week13-sampleapp-fa26.git"
+  },
+  "license": "ISC",
+  "author": "Sukhman Singh",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
