@@ -1,0 +1,106 @@
+<html lang="en">
+    <head>
+        <title>Search | Group Food Finder</title>
+        <link rel="stylesheet" href="style.css" />
+
+        <!-- Library 1: Leaflet -->
+        <link
+            rel="stylesheet"
+            href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        />
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+        <!-- Library 2: Chart.js -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+
+    <body>
+        <nav>
+            <span class="brand">Group Food Finder</span>
+
+            <a href="index.html">Home</a>
+            <a href="search.html">Search</a>
+            <a href="about.html">About</a>
+            <a href="help.html">Help</a>
+        </nav>
+
+        <main>
+            <div class="card">
+
+                <h2>Search restaurants</h2>
+                
+                <div class="controls">
+                    <div>
+
+                        <label for="preset">Saved preset</label>
+                        <select id="preset">
+                        <option value="">None</option>
+                        </select>
+
+                    </div>
+                    <div>
+
+                        <label for="diet">Diet</label>
+                        <select id="diet">
+                        <option value="">Any</option>
+                        <option value="vegan">Vegan</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="halal">Halal</option>
+                        <option value="kosher">Kosher</option>
+                        <option value="gluten_free">Gluten free</option>
+                        </select>
+
+                    </div>
+                    <div>
+
+                        <label for="miles">Distance (miles)</label>
+                        <input
+                        id="miles"
+                        type="number"
+                        min="0.5"
+                        max="5"
+                        step="0.5"
+                        value="2"
+                        />
+
+                    </div>
+
+                    <button id="search-btn">Search</button>
+                    
+                </div>
+
+                <hr />
+                
+                <div class="controls">
+                    <div>
+                        <label for="preset-name">Save these filters as a preset</label>
+                        <input
+                        id="preset-name"
+                        type="text"
+                        placeholder="e.g. Vegan + Close"
+                        />
+                    </div>
+                    <button id="save-btn" class="secondary">Save preset</button>
+                </div>
+
+                <p id="status"></p>
+
+            </div>
+
+            <div class="results-grid">
+                <div class="card"><div id="map"></div></div>
+                <div class="card">
+                <h3>Results</h3>
+                <ul id="results-list"></ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Cuisines in these results</h3>
+                <canvas id="cuisine-chart" height="120"></canvas>
+            </div>
+        </main>
+
+        <script src="search.js"></script>
+    </body>
+</html>

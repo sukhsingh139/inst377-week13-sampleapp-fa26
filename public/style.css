@@ -1,0 +1,84 @@
+:root {                              
+  --green: #2f7d4f;
+  --dark: #1f2a24;
+  --light: #f5f7f4;
+}
+
+* { box-sizing: border-box; }            
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif; /* online it said this was a safe font */
+  background: var(--light);
+  color: var(--dark);
+  line-height: 1.5;
+}
+
+nav {                                    /* top navigation bar */
+  display: flex;                         /* puts links in a row */
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: var(--green);
+}
+nav a { color: white; text-decoration: none; font-weight: 600; }
+nav a:hover { text-decoration: underline; }
+nav .brand { font-size: 1.25rem; margin-right: auto; } /* pushes other links to the right */
+
+main { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+
+.card {                                  /* white boxes used all over the site */
+  background: white;
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.controls {                              /* the search form layout */
+  display: grid;
+  gap: 1rem;
+  align-items: end;
+}
+label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+input, select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+}
+button {
+  background: var(--green);
+  color: white;
+  border: 0;
+  padding: 0.6rem 1.1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { opacity: 0.9; }
+button.secondary { background: #555; }
+
+#map { height: 380px; border-radius: 10px; } 
+
+.results-grid {                          /* map/chart/list side by side on wide screens */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+@media (max-width: 800px) {              /* stack on phones */
+  .results-grid { grid-template-columns: 1fr; }
+}
+
+#results-list { list-style: none; padding: 0; margin: 0; max-height: 380px; overflow-y: auto; }
+#results-list li { padding: 0.6rem 0; border-bottom: 1px solid #eee; }
+.tag {                                   
+  display: inline-block;
+  background: #dff1e5;
+  color: var(--green);
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  margin-right: 0.25rem;
+}
+#status { font-weight: 600; margin: 0.5rem 0; }
