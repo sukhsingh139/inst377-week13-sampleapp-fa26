@@ -41,7 +41,7 @@ app.get('/places', async (req, res) => {
 nwr["amenity"="restaurant"]${dietFilter}(around:${meters},${lat},${lng});
 out center 30;`;
 
-  try {  try {
+  try {
     const servers = [
       'https://overpass-api.de/api/interpreter',
       'https://overpass.kumi.systems/api/interpreter',
@@ -81,8 +81,7 @@ out center 30;`;
         vegan: e.tags['diet:vegan'] || null,
         vegetarian: e.tags['diet:vegetarian'] || null,
       }));
-    res.json(places);
-  } catch (err) {
+    res.json(places);  } catch (err) {
     console.log(`Overpass error: ${err}`);
     res.status(500).json({ message: 'Could not load restaurants. Try again in a moment.' });
   }
