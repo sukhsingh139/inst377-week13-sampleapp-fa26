@@ -104,3 +104,5 @@ app.post('/presets', async (req, res) => {
 app.listen(port, () => {
   console.log(`App is available on port: ${port}`);
 });
+
+module.exports = app;
