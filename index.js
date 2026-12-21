@@ -41,31 +41,46 @@ app.get('/places', async (req, res) => {
 nwr["amenity"="restaurant"]${dietFilter}(around:${meters},${lat},${lng});
 out center 30;`;
 
-  try {
-    const response = await fetch('https://overpass-api.de/api/interpreter', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: 'data=' + encodeURIComponent(query),   // Overpass expects a form field named "data"
-    });
-    if (!response.ok) throw new Error(`Overpass status ${response.status}`);
+  try {  try {
+    const servers = [
+      'https://overpass-api.de/api/interpreter',
+      'https://overpass.kumi.systems/api/interpreter',
+    ];
+    let json = null;
+    for (const url of servers) {
+      try {
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'Accept': '*/*',
+            'User-Agent': 'GroupFoodFinder/1.0 (INST377 class project)',
+          },
+          body: 'data=' + encodeURIComponent(query),
+          signal: AbortSignal.timeout(8000),
+        });
+        if (!response.ok) throw new Error(`status ${response.status}`);
+        json = await response.json();
+        break;
+      } catch (err) {
+        console.log(`Overpass server failed (${url}): ${err}`);
+      }
+    }
+    if (!json) throw new Error('All Overpass servers failed');
 
-    const json = await response.json();
-
-    // Keep only places with a name, and reshape into clean objects for the front end
     const places = json.elements
       .filter((e) => e.tags && e.tags.name)
       .map((e) => ({
         id: e.id,
         name: e.tags.name,
         cuisine: e.tags.cuisine || 'unknown',
-        lat: e.lat || (e.center && e.center.lat),   // points have lat; buildings have center.lat
+        lat: e.lat || (e.center && e.center.lat),
         lng: e.lon || (e.center && e.center.lon),
         hours: e.tags.opening_hours || null,
         outdoorSeating: e.tags.outdoor_seating || null,
         vegan: e.tags['diet:vegan'] || null,
         vegetarian: e.tags['diet:vegetarian'] || null,
       }));
-
     res.json(places);
   } catch (err) {
     console.log(`Overpass error: ${err}`);
